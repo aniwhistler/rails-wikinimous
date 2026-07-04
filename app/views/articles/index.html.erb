@@ -1,9 +1,11 @@
-<h1>Wikinimous articles</h1>
-
-<ol>
-  <% @articles.each do |article| %>
-  <li> <%= link_to "#{article.title} -> #{article.content}", article_path(article) %> </li>
-  <% end %>
-</ol>
-
-<%= link_to "Add article", articles_new_path %>
+<%= render "header" %>
+<div class="d-flex justify-content-center">
+  <div style="height: auto; width: 600px">
+    <ul class="list-unstyled">
+      <% @articles.each do |article| %>
+      <li id="title"> <%= link_to "#{article.title}", article_path(article), class: "link-underline link-underline-opacity-0 fs-1" %> </li>
+      <li id="content" class="mb-2 fs-5"> <%= "#{article.content[0..40]...}" %> </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

@@ -8,3 +8,15 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+#title {
+  font-family: cursive;
+}
+
+#content {
+  font-family: system-ui;
+}
+
+.fa {
+  margin: 0.5rem;
+}

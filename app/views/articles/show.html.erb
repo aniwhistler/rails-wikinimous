@@ -1,12 +1,18 @@
-<h1><%= @article.title %></h1>
+<%= render "header" %>
 
-<p><%= @article.content %></p>
-
-<%= link_to "Back to all articles", articles_path %>
-
-<%= link_to "Update this article?", article_edit_path(@article) %>
-
-<%= link_to "Delete this article?",
-  article_path(@article),
-  data:{turbo_method: :delete, turbo_confirm: "Are you sure?"}
-%>
+<div class="d-flex justify-content-center">
+  <div style="height: auto; width: 600px">
+    <div class="d-flex p-2 mb-3 border border-2 border-bottom border-top-0 border-end-0 border-start-0 border-light-subtle">
+      <h1 id="title"><%= @article.title %></h1>
+      <i><%= link_to "", article_edit_path(@article), class: "fa fa-pencil fa-2x link-underline link-underline-opacity-0" %></i>
+      <i>
+        <%= link_to "",
+        article_path(@article),
+        class: "fa fa-trash fa-2x link-underline link-underline-opacity-0",
+        data:{turbo_method: :delete, turbo_confirm: "Are you sure?"}
+        %>
+      </i>
+    </div>
+    <p id="content"><%= @article.content %></p>
+  </div>
+</div>
