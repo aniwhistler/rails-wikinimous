@@ -7,3 +7,9 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+puts "Started populating database"
+20.times do
+  Article.create({ title: Faker::Commerce.product_name, content: Faker::Food.description })
+end
+
+puts "Finished populating database"

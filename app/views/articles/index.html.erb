@@ -1,0 +1,9 @@
+<h1>Wikinimous articles</h1>
+
+<ol>
+  <% @articles.each do |article| %>
+  <li> <%= link_to "#{article.title} -> #{article.content}", article_path(article) %> </li>
+  <% end %>
+</ol>
+
+<%= link_to "Add article", articles_new_path %>
